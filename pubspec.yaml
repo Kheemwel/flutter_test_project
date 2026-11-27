@@ -1,0 +1,55 @@
+name: flutter_test_project
+description: "A Flutter project consist of tests and experiments."
+publish_to: 'none' 
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  # utilities
+  intl:
+  equatable: 
+
+  # routing
+  go_router:
+
+  # riverpod
+  flutter_hooks:
+  hooks_riverpod:
+  riverpod_annotation: 
+
+  # bloc
+  flutter_bloc:
+
+  # signals
+  signals:
+
+  # dependency injection
+  get_it: 
+
+  # codegen model
+  freezed_annotation: 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+  # codegen
+  build_runner:
+  freezed:
+  riverpod_generator: 
+  go_router_builder: 
+
+  # lint
+  signals_lint: 
+  riverpod_lint: 
+
+flutter:
+  uses-material-design: true
