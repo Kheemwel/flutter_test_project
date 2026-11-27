@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "kheemwel-firebase-playground"
+  },
+  "targets": {
+    "kheemwel-firebase-playground": {
+      "hosting": {
+        "flutter_test_project": [
+          "kheemwel-flutter-playground"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
