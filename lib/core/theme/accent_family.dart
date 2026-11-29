@@ -10,11 +10,13 @@ class AccentFamily {
     Color seed, {
     Brightness brightness = Brightness.dark,
     DynamicSchemeVariant variant = DynamicSchemeVariant.tonalSpot,
+    double contrastLevel = 0.0,
   }) {
     final ColorScheme scheme = ColorScheme.fromSeed(
       seedColor: seed,
       brightness: brightness,
       dynamicSchemeVariant: variant,
+      contrastLevel: contrastLevel,
     );
     return AccentFamily(
       primary: scheme.primary,

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomeState {
 
- bool get isDarkMode; Color get color; DynamicSchemeVariant get variant;
+ Brightness get brightness; Color get color; DynamicSchemeVariant get variant; double get contrastLevel;
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $HomeStateCopyWith<HomeState> get copyWith => _$HomeStateCopyWithImpl<HomeState>
 @override
 bool operator ==(Object other) {
   final _this = this as HomeState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.isDarkMode, _this.isDarkMode) || other.isDarkMode == _this.isDarkMode)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.variant, _this.variant) || other.variant == _this.variant));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.brightness, _this.brightness) || other.brightness == _this.brightness)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.variant, _this.variant) || other.variant == _this.variant)&&(identical(other.contrastLevel, _this.contrastLevel) || other.contrastLevel == _this.contrastLevel));
 }
 
 
 @override
 int get hashCode {
   final _this = this as HomeState;
-  return Object.hash(runtimeType,_this.isDarkMode,_this.color,_this.variant);
+  return Object.hash(runtimeType,_this.brightness,_this.color,_this.variant,_this.contrastLevel);
 }
 
 @override
 String toString() {
   final _this = this as HomeState;
-  return 'HomeState(isDarkMode: ${_this.isDarkMode}, color: ${_this.color}, variant: ${_this.variant})';
+  return 'HomeState(brightness: ${_this.brightness}, color: ${_this.color}, variant: ${_this.variant}, contrastLevel: ${_this.contrastLevel})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $HomeStateCopyWith<$Res>  {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) _then) = _$HomeStateCopyWithImpl;
 @useResult
 $Res call({
- bool isDarkMode, Color color, DynamicSchemeVariant variant
+ Brightness brightness, Color color, DynamicSchemeVariant variant, double contrastLevel
 });
 
 
@@ -68,12 +68,13 @@ class _$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isDarkMode = null,Object? color = null,Object? variant = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? brightness = null,Object? color = null,Object? variant = null,Object? contrastLevel = null,}) {
   return _then(HomeState(
-isDarkMode: null == isDarkMode ? _self.isDarkMode : isDarkMode // ignore: cast_nullable_to_non_nullable
-as bool,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+brightness: null == brightness ? _self.brightness : brightness // ignore: cast_nullable_to_non_nullable
+as Brightness,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as Color,variant: null == variant ? _self.variant : variant // ignore: cast_nullable_to_non_nullable
-as DynamicSchemeVariant,
+as DynamicSchemeVariant,contrastLevel: null == contrastLevel ? _self.contrastLevel : contrastLevel // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isDarkMode,  Color color,  DynamicSchemeVariant variant)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Brightness brightness,  Color color,  DynamicSchemeVariant variant,  double contrastLevel)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.isDarkMode,_that.color,_that.variant);case _:
+return $default(_that.brightness,_that.color,_that.variant,_that.contrastLevel);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.isDarkMode,_that.color,_that.variant);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isDarkMode,  Color color,  DynamicSchemeVariant variant)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Brightness brightness,  Color color,  DynamicSchemeVariant variant,  double contrastLevel)  $default,) {final _that = this;
 switch (_that) {
 case _HomeState():
-return $default(_that.isDarkMode,_that.color,_that.variant);case _:
+return $default(_that.brightness,_that.color,_that.variant,_that.contrastLevel);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.isDarkMode,_that.color,_that.variant);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isDarkMode,  Color color,  DynamicSchemeVariant variant)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Brightness brightness,  Color color,  DynamicSchemeVariant variant,  double contrastLevel)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.isDarkMode,_that.color,_that.variant);case _:
+return $default(_that.brightness,_that.color,_that.variant,_that.contrastLevel);case _:
   return null;
 
 }
@@ -214,12 +215,13 @@ return $default(_that.isDarkMode,_that.color,_that.variant);case _:
 
 
 class _HomeState extends HomeState {
-  const _HomeState({this.isDarkMode = true, this.color = Colors.lightBlue, this.variant = DynamicSchemeVariant.fidelity}): super._();
+  const _HomeState({this.brightness = Brightness.dark, this.color = Colors.lightBlue, this.variant = DynamicSchemeVariant.fidelity, this.contrastLevel = 0.0}): super._();
   
 
-@override@JsonKey() final  bool isDarkMode;
+@override@JsonKey() final  Brightness brightness;
 @override@JsonKey() final  Color color;
 @override@JsonKey() final  DynamicSchemeVariant variant;
+@override@JsonKey() final  double contrastLevel;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$HomeStateCopyWith<_HomeState> get copyWith => __$HomeStateCopyWithImpl<_HomeSt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.isDarkMode, isDarkMode) || other.isDarkMode == isDarkMode)&&(identical(other.color, color) || other.color == color)&&(identical(other.variant, variant) || other.variant == variant));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.brightness, brightness) || other.brightness == brightness)&&(identical(other.color, color) || other.color == color)&&(identical(other.variant, variant) || other.variant == variant)&&(identical(other.contrastLevel, contrastLevel) || other.contrastLevel == contrastLevel));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,isDarkMode,color,variant);
+    return Object.hash(runtimeType,brightness,color,variant,contrastLevel);
 }
 
 @override
 String toString() {
-    return 'HomeState(isDarkMode: $isDarkMode, color: $color, variant: $variant)';
+    return 'HomeState(brightness: $brightness, color: $color, variant: $variant, contrastLevel: $contrastLevel)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$HomeStateCopyWith<$Res> implements $HomeStateCopyWith<$Re
   factory _$HomeStateCopyWith(_HomeState value, $Res Function(_HomeState) _then) = __$HomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isDarkMode, Color color, DynamicSchemeVariant variant
+ Brightness brightness, Color color, DynamicSchemeVariant variant, double contrastLevel
 });
 
 
@@ -270,12 +272,13 @@ class __$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isDarkMode = null,Object? color = null,Object? variant = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? brightness = null,Object? color = null,Object? variant = null,Object? contrastLevel = null,}) {
   return _then(_HomeState(
-isDarkMode: null == isDarkMode ? _self.isDarkMode : isDarkMode // ignore: cast_nullable_to_non_nullable
-as bool,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+brightness: null == brightness ? _self.brightness : brightness // ignore: cast_nullable_to_non_nullable
+as Brightness,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as Color,variant: null == variant ? _self.variant : variant // ignore: cast_nullable_to_non_nullable
-as DynamicSchemeVariant,
+as DynamicSchemeVariant,contrastLevel: null == contrastLevel ? _self.contrastLevel : contrastLevel // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 

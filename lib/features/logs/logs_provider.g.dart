@@ -41,7 +41,7 @@ final class LogsNotifierProvider
   }
 }
 
-String _$logsNotifierHash() => r'82aaa1e34ceee71777218d400b8df8099f6e5de4';
+String _$logsNotifierHash() => r'495c3f670bc23e6d2e522717d6ac34cccba84b68';
 
 abstract class _$LogsNotifier extends $Notifier<List<LogData>> {
   List<LogData> build();

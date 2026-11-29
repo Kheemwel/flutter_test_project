@@ -37,17 +37,22 @@ class HomePage extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            child: Wrap(
+              spacing: 32,
+              runSpacing: 32,
+              alignment: WrapAlignment.center,
               children: [
                 Consumer(
                   builder:
                       (BuildContext context, WidgetRef ref, Widget? child) {
+                        final isDarkMode = ref.brightness == Brightness.dark;
                         return IconButton(
                           style: IconButton.styleFrom(
                             backgroundColor: context.colorScheme.inverseSurface,
                           ),
-                          onPressed: () => ref.setDarkMode(!ref.isDarkMode),
+                          onPressed: () => ref.setBrightness(
+                            isDarkMode ? Brightness.light : Brightness.dark,
+                          ),
                           icon: AnimatedSwitcher(
                             duration: const Duration(milliseconds: 300),
                             transitionBuilder:
@@ -61,11 +66,11 @@ class HomePage extends StatelessWidget {
                                   );
                                 },
                             child: Icon(
-                              ref.isDarkMode
+                              isDarkMode
                                   ? Icons.nightlight_round
                                   : Icons.wb_sunny_rounded,
-                              key: ValueKey<bool>(ref.isDarkMode),
-                              color: ref.isDarkMode
+                              key: ValueKey<bool>(isDarkMode),
+                              color: isDarkMode
                                   ? Colors.lightBlue
                                   : Colors.yellow,
                             ),
@@ -106,6 +111,40 @@ class HomePage extends StatelessWidget {
                       onSelected: (value) => ref.setColor(value!),
                     );
                   },
+                ),
+                Consumer(
+                  builder:
+                      (BuildContext context, WidgetRef ref, Widget? child) {
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text('Contrast Level'),
+                            Slider(
+                              min: -1.0,
+                              max: 1.0,
+                              divisions: 4,
+                              value: ref.contrastLevel,
+                              label: ref.contrastLevel.toStringAsFixed(1),
+                              onChanged: ref.setContrastLevel,
+                            ),
+                            // Padding aligns the text roughly with the slider's internal track padding (24.0 default)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 24.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text('-1.0'),
+                                  Text('-0.5'),
+                                  Text('0.0'),
+                                  Text('0.5'),
+                                  Text('1.0'),
+                                ],
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                 ),
               ],
             ),

@@ -10,27 +10,34 @@ class HomeNotifier extends _$HomeNotifier {
   @override
   HomeState build() => const HomeState();
 
-  void setDarkMode(bool isDarkMode) =>
-      state = state.copyWith(isDarkMode: isDarkMode);
+  void setBrightness(Brightness brightness) =>
+      state = state.copyWith(brightness: brightness);
 
   void setColor(Color color) => state = state.copyWith(color: color);
 
   void setVariant(DynamicSchemeVariant variant) =>
       state = state.copyWith(variant: variant);
+
+  void setContrastLevel(double contrastLevel) =>
+      state = state.copyWith(contrastLevel: contrastLevel);
 }
 
 extension HomeRefX on WidgetRef {
-  bool get isDarkMode =>
-      watch(homeProvider.select((selector) => selector.isDarkMode));
+  Brightness get brightness =>
+      watch(homeProvider.select((selector) => selector.brightness));
   Color get color => watch(homeProvider.select((selector) => selector.color));
   DynamicSchemeVariant get variant =>
       watch(homeProvider.select((selector) => selector.variant));
   ColorScheme get colorScheme =>
       watch(homeProvider.select((selector) => selector.colorScheme));
+  double get contrastLevel =>
+      watch(homeProvider.select((selector) => selector.contrastLevel));
 
-  void setDarkMode(bool value) =>
-      read(homeProvider.notifier).setDarkMode(value);
+  void setBrightness(Brightness value) =>
+      read(homeProvider.notifier).setBrightness(value);
   void setColor(Color value) => read(homeProvider.notifier).setColor(value);
   void setVariant(DynamicSchemeVariant value) =>
       read(homeProvider.notifier).setVariant(value);
+  void setContrastLevel(double value) =>
+      read(homeProvider.notifier).setContrastLevel(value);
 }

@@ -5,8 +5,14 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   factory AppSemanticColors.forBrightness(
     Brightness brightness, {
     DynamicSchemeVariant variant = DynamicSchemeVariant.fidelity,
+    double contrastLevel = 0.0,
   }) {
-    build(Color color) => AccentFamily.fromSeed(color);
+    build(Color color) => AccentFamily.fromSeed(
+      color,
+      brightness: brightness,
+      variant: variant,
+      contrastLevel: contrastLevel,
+    );
 
     return AppSemanticColors(
       success: build(Colors.green),

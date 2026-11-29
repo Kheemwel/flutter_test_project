@@ -6,16 +6,18 @@ part 'home_state.freezed.dart';
 @freezed
 abstract class HomeState with _$HomeState {
   const factory HomeState({
-    @Default(true) bool isDarkMode,
+    @Default(Brightness.dark) Brightness brightness,
     @Default(Colors.lightBlue) Color color,
     @Default(DynamicSchemeVariant.fidelity) DynamicSchemeVariant variant,
+    @Default(0.0) double contrastLevel,
   }) = _HomeState;
 
   const HomeState._();
 
   ColorScheme get colorScheme => ColorScheme.fromSeed(
     seedColor: color,
-    brightness: isDarkMode ? Brightness.dark : Brightness.light,
+    brightness: brightness,
     dynamicSchemeVariant: variant,
+    contrastLevel: contrastLevel,
   );
 }

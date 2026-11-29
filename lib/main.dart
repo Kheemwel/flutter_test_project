@@ -22,8 +22,9 @@ class MainApp extends ConsumerWidget {
         colorScheme: ref.colorScheme,
         extensions: [
           AppSemanticColors.forBrightness(
-            ref.isDarkMode ? Brightness.dark : Brightness.light,
+            ref.brightness,
             variant: ref.variant,
+            contrastLevel: ref.contrastLevel,
           ),
         ],
       ),
