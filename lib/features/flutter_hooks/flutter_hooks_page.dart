@@ -1,3 +1,4 @@
+import 'package:flutter_test_project/features/flutter_hooks/hook_render_list_test.dart';
 import 'package:flutter_test_project/features/flutter_hooks/hook_text_editing_controller.dart';
 import 'package:flutter_test_project/features/flutter_hooks/hook_use_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 const List<({String title, Widget page})> tabPages = [
   (title: 'useState()', page: HookUseState()),
   (title: 'useTextEditingController()', page: HookTextEditingController()),
+  (title: 'Render List Test', page: HookRenderListTest()),
 ];
 
 class FlutterHooksPage extends StatelessWidget {

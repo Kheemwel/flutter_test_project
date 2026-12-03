@@ -1,4 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_test_project/core/theme/outline_textfield_decoration.dart';
 import 'package:flutter_test_project/features/logs/logs_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,15 +27,10 @@ class HookTextEditingController extends HookConsumerWidget {
         Text('Text Input: ${textFieldController.text}'),
         TextField(
           controller: textFieldController,
-          decoration: InputDecoration(
+          decoration: outlineTextFieldDecoration(
             labelText: 'Text Field',
             hintText: 'Type something...',
-            prefixIcon: const Icon(
-              Icons.edit,
-            ), // Icon inside the field on the left
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12.0),
-            ),
+            prefixIcon: Icons.edit,
           ),
         ),
       ],
