@@ -1,5 +1,6 @@
 import 'package:flutter_test_project/core/routing/app_shell.dart';
 import 'package:flutter_test_project/features/counter/counter_page.dart';
+import 'package:flutter_test_project/features/flutter_hooks/flutter_hooks_page.dart';
 import 'package:flutter_test_project/features/home/home_page.dart';
 import 'package:flutter_test_project/features/sunflower/sunflower_page.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +23,11 @@ part 'app_routes.g.dart';
     TypedStatefulShellBranch<CounterPageBranch>(
       routes: <TypedGoRoute<GoRouteData>>[
         TypedGoRoute<CounterPageRoute>(path: '/counter'),
+      ],
+    ),
+    TypedStatefulShellBranch<FlutterHooksPageBranch>(
+      routes: <TypedGoRoute<GoRouteData>>[
+        TypedGoRoute<FlutterHooksPageRoute>(path: '/flutter-hooks'),
       ],
     ),
   ],
@@ -70,4 +76,16 @@ class CounterPageRoute extends GoRouteData with $CounterPageRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const CounterPage();
+}
+
+class FlutterHooksPageBranch extends StatefulShellBranchData {
+  const FlutterHooksPageBranch();
+}
+
+class FlutterHooksPageRoute extends GoRouteData with $FlutterHooksPageRoute {
+  const FlutterHooksPageRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const FlutterHooksPage();
 }

@@ -3,7 +3,12 @@ import 'package:material_ui/material_ui.dart';
 enum AppDestination {
   home(path: '/', title: 'Home', icon: Icon(Icons.home)),
   sunflower(path: '/sunflower', title: 'Sunflower', icon: Icon(Icons.sunny)),
-  counter(path: '/counter', title: 'Counter', icon: Icon(Icons.calculate));
+  counter(path: '/counter', title: 'Counter', icon: Icon(Icons.calculate)),
+  flutterHooks(
+    path: '/flutter-hooks',
+    title: 'Flutter Hooks',
+    icon: Icon(Icons.phishing),
+  );
 
   const AppDestination({
     required this.path,
