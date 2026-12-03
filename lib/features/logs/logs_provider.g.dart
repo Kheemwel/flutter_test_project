@@ -13,14 +13,14 @@ part of 'logs_provider.dart';
 final logsProvider = LogsNotifierProvider._();
 
 final class LogsNotifierProvider
-    extends $NotifierProvider<LogsNotifier, List<LogData>> {
+    extends $NotifierProvider<LogsNotifier, List<LogEntry>> {
   LogsNotifierProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'logsProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -33,27 +33,27 @@ final class LogsNotifierProvider
   LogsNotifier create() => LogsNotifier();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<LogData> value) {
+  Override overrideWithValue(List<LogEntry> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<List<LogData>>(value),
+      providerOverride: $SyncValueProvider<List<LogEntry>>(value),
     );
   }
 }
 
-String _$logsNotifierHash() => r'495c3f670bc23e6d2e522717d6ac34cccba84b68';
+String _$logsNotifierHash() => r'c2fc1c6d2c2d7baa094083141f5a8c70a06b6f8d';
 
-abstract class _$LogsNotifier extends $Notifier<List<LogData>> {
-  List<LogData> build();
+abstract class _$LogsNotifier extends $Notifier<List<LogEntry>> {
+  List<LogEntry> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<List<LogData>, List<LogData>>;
+    final ref = this.ref as $Ref<List<LogEntry>, List<LogEntry>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<LogData>, List<LogData>>,
-              List<LogData>,
+              AnyNotifier<List<LogEntry>, List<LogEntry>>,
+              List<LogEntry>,
               Object?,
               Object?
             >;

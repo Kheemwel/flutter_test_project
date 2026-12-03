@@ -6,10 +6,14 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
+final container = ProviderContainer();
+
 void main() {
   GetIt.I.registerSingleton<Signal<int>>(signal(0));
 
-  runApp(const ProviderScope(child: MainApp()));
+  runApp(
+    UncontrolledProviderScope(container: container, child: const MainApp()),
+  );
 }
 
 class MainApp extends ConsumerWidget {

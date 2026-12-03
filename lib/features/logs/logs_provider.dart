@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_test_project/core/extensions/theme_x.dart';
 import 'package:flutter_test_project/core/theme/accent_family.dart';
 import 'package:flutter_test_project/core/theme/app_semantics_colors.dart';
@@ -41,20 +39,28 @@ extension LogTypeUI on LogType {
   }
 }
 
-typedef LogData = ({
-  String title,
-  String description,
-  LogType type,
-  DateTime timeStamp,
-});
+class LogEntry {
+  LogEntry({
+    required this.title,
+    required this.description,
+    this.type = LogType.info,
+    DateTime? timeStamp,
+  }) : timeStamp = timeStamp ?? DateTime.now();
 
-@riverpod
+  final String title;
+  final String description;
+  final LogType type;
+  final DateTime timeStamp;
+}
+
+@Riverpod(keepAlive: true)
 class LogsNotifier extends _$LogsNotifier {
   @override
-  List<LogData> build() => const [];
+  List<LogEntry> build() => const [];
 
-  void log(LogData log) {
-    state = [...state, log];
+  void log(LogEntry log) {
+    Future(() => state = [...state, log]);
+    // state = [...state, log]; // This will crash the app if you open the CounterPage
   }
 
   void clear() => state = [];
@@ -63,37 +69,17 @@ class LogsNotifier extends _$LogsNotifier {
 extension LogsProviderX on WidgetRef {
   LogsNotifier get _notifier => read(logsProvider.notifier);
 
-  List<LogData> get logs => watch(logsProvider);
+  List<LogEntry> get logs => watch(logsProvider);
 
-  void log(LogData log) => _notifier.log(log);
+  void log(LogEntry log) => _notifier.log(log);
   void clear() => _notifier.clear();
 }
 
-class AppLogger {
-  static final List<LogData> _logs = [];
-  static final _controller = StreamController<List<LogData>>.broadcast();
+extension LogContainerX on ProviderContainer {
+  LogsNotifier get _notifier => read(logsProvider.notifier);
 
-  static List<LogData> get logs => List.unmodifiable(_logs); // anyone can read
-  static Stream<List<LogData>> get stream => _controller.stream;
+  List<LogEntry> get logs => read(logsProvider);
 
-  static void log({
-    required String title,
-    required String description,
-    LogType type = LogType.info,
-    DateTime? timeStamp,
-  }) {
-    final LogData data = (
-      title: title,
-      description: description,
-      type: type,
-      timeStamp: timeStamp ?? DateTime.now(),
-    );
-    _logs.add(data);
-    _controller.add(logs); // announce the new full list
-  }
-
-  static void clear() {
-    _logs.clear();
-    _controller.add(logs);
-  }
+  void log(LogEntry log) => _notifier.log(log);
+  void clear() => _notifier.clear();
 }

@@ -71,26 +71,24 @@ class _LogsModalSheet extends HookConsumerWidget {
                 onPressed: scrollToBottom,
               ),
               const SizedBox(width: 8),
-              const FilledButton(
-                onPressed: AppLogger.clear,
-                child: Text('Clear Logs'),
+              FilledButton(
+                onPressed: ref.clear,
+                child: const Text('Clear Logs'),
               ),
             ],
           ),
         ),
         const Divider(),
         Expanded(
-          child: StreamBuilder<List<LogData>>(
-            stream: AppLogger.stream,
-            initialData: AppLogger.logs,
-            builder: (context, snapshot) {
-              final List<LogData> logs = snapshot.data ?? const [];
+          child: Consumer(
+            builder: (BuildContext context, WidgetRef ref, Widget? child) {
+              final List<LogEntry> logs = ref.logs;
               return ListView.builder(
                 controller: scrollController, // Hook controller attached here
                 padding: const EdgeInsets.only(bottom: 64),
                 itemCount: logs.length,
                 itemBuilder: (context, index) {
-                  final LogData log = logs[index];
+                  final LogEntry log = logs[index];
                   final AccentFamily accent = log.type.getColor(context);
                   return Card(
                     margin: EdgeInsets.zero,
