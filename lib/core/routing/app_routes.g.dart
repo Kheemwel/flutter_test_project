@@ -47,6 +47,15 @@ RouteBase get $appShellRoute => StatefulShellRouteData.$route(
         ),
       ],
     ),
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(
+          path: '/riverpod',
+          hasOverriddenOnExit: false,
+          factory: $RiverpodPageRoute._fromState,
+        ),
+      ],
+    ),
   ],
 );
 
@@ -122,6 +131,27 @@ mixin $FlutterHooksPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/flutter-hooks');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $RiverpodPageRoute on GoRouteData {
+  static RiverpodPageRoute _fromState(GoRouterState state) =>
+      const RiverpodPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/riverpod');
 
   @override
   void go(BuildContext context) => context.go(location);

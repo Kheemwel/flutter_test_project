@@ -16,7 +16,7 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         foregroundColor: context.colorScheme.onPrimaryContainer,
-        title: const Text('Flutter Riverpod Hooks'),
+        title: const Text('Kheemwel \'s Flutter Playground'),
         backgroundColor: context.colorScheme.primaryContainer,
       ),
       drawer: NavigationDrawer(

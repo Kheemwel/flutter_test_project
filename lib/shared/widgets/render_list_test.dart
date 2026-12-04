@@ -1,6 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_test_project/core/extensions/theme_x.dart';
-import 'package:flutter_test_project/core/theme/outline_textfield_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _itemsCount = [
@@ -45,14 +44,11 @@ class RenderListTest extends HookWidget {
           spacing: 16,
           children: [
             Expanded(
-              child: TextField(
+              child: SearchBar(
                 controller: textFieldController,
+                leading: const Icon(Icons.search),
                 onChanged: onSearchChanged,
-                decoration: outlineTextFieldDecoration(
-                  labelText: 'Search',
-                  hintText: 'Type item name...',
-                  prefixIcon: Icons.search,
-                ),
+                hintText: 'Type item name...',
               ),
             ),
             DropdownMenu(

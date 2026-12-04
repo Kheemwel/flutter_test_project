@@ -2,6 +2,7 @@ import 'package:flutter_test_project/core/routing/app_shell.dart';
 import 'package:flutter_test_project/features/counter/counter_page.dart';
 import 'package:flutter_test_project/features/flutter_hooks/flutter_hooks_page.dart';
 import 'package:flutter_test_project/features/home/home_page.dart';
+import 'package:flutter_test_project/features/riverpod/riverpod_page.dart';
 import 'package:flutter_test_project/features/sunflower/sunflower_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,6 +29,11 @@ part 'app_routes.g.dart';
     TypedStatefulShellBranch<FlutterHooksPageBranch>(
       routes: <TypedGoRoute<GoRouteData>>[
         TypedGoRoute<FlutterHooksPageRoute>(path: '/flutter-hooks'),
+      ],
+    ),
+    TypedStatefulShellBranch<RiverpodPageBranch>(
+      routes: <TypedGoRoute<GoRouteData>>[
+        TypedGoRoute<RiverpodPageRoute>(path: '/riverpod'),
       ],
     ),
   ],
@@ -88,4 +94,16 @@ class FlutterHooksPageRoute extends GoRouteData with $FlutterHooksPageRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const FlutterHooksPage();
+}
+
+class RiverpodPageBranch extends StatefulShellBranchData {
+  const RiverpodPageBranch();
+}
+
+class RiverpodPageRoute extends GoRouteData with $RiverpodPageRoute {
+  const RiverpodPageRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const RiverpodPage();
 }

@@ -8,7 +8,8 @@ enum AppDestination {
     path: '/flutter-hooks',
     title: 'Flutter Hooks',
     icon: Icon(Icons.phishing),
-  );
+  ),
+  riverpod(path: '/riverpod', title: 'Riverpod', icon: Icon(Icons.water));
 
   const AppDestination({
     required this.path,
